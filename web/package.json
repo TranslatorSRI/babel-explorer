@@ -20,13 +20,13 @@
   },
   "dependencies": {
     "@astrojs/vue": "^7.1.6",
-    "astro": "^7.4.12",
-    "vue": "^3.5.31"
+    "astro": "^7.4.13",
+    "vue": "^3.5.46"
   },
   "devDependencies": {
     "@playwright/test": "1.65.0",
     "@vitejs/plugin-vue": "^6.0.5",
-    "@vue/test-utils": "^2.4.6",
+    "@vue/test-utils": "^2.6.0",
     "happy-dom": "^21.0.4",
     "typescript": "^5.9.3",
     "vitest": "^4.1.2",
