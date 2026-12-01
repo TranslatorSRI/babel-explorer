@@ -30,6 +30,15 @@ updates:
     cooldown:
       default-days: 7
       semver-major-days: 14
+    # TypeScript is here only for vue-tsc, which cannot run on TypeScript 7: TS 7 is the
+    # Go-native compiler and drops the JavaScript compiler API (`typescript/lib/tsc`)
+    # that vue-tsc and @volar/typescript are built on (its peer range is `typescript <7`).
+    # Vue's route to TS 7 is TS 7.1's content mappers, via `@vue/content-mapper`
+    # (vuejs/language-tools#6167, #6170). Remove this once that package has a stable
+    # release and `npm run typecheck` passes with it.
+    ignore:
+      - dependency-name: typescript
+        versions: [">=7"]
     groups:
       # All open non-major security fixes in one PR, so they are reviewed and deployed
       # together rather than one advisory at a time.
