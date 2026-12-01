@@ -472,7 +472,10 @@ no commit records. Check the settings themselves rather than assuming that step 
   review it as a change to the site and let the `web` job (test, typecheck, build) finish first.
 - **`npm audit` in `web/` is the quick local check.** `npm audit fix` without `--force` stays
   within the semver ranges in `package.json`. Anything it leaves needs a major upgrade and gets
-  its own change.
+  its own change. Read its lockfile diff before keeping it: staying in range can mean moving a
+  dependency *down*. Against the minimatch advisory (December 2026) it took js-beautify from
+  2.0.3 back to 1.15.4, which `@vue/test-utils` 2.6.0 does not accept, left four of the five
+  findings open and failed the typecheck.
 - **Check uv alerts on transitive packages by hand.** Version updates bump only the direct
   dependencies in `pyproject.toml`, so `certifi`, `urllib3`, `idna` and the rest of `uv.lock`
   never move on their own. When the alerts were first turned on (November 2026), Dependabot opened
