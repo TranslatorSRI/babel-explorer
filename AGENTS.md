@@ -538,6 +538,8 @@ since the initial commit. Consequences a future contributor will trip over:
 - Source code: `src/babel_explorer/`
 - Tests: `tests/`
 - Test CURIEs: `tests/data/valid_curies.txt`
+- Timing the recursive query on one DuckDB version, without an integration run:
+  `scripts/time_recursive_query.py` (usage in its docstring)
 - Downloaded Babel files: `<BABEL_LOCAL_DIR>/duckdb/*.parquet` (default `data/duckdb/`)
 - Scratch space: `data/` (gitignored) is also free for agents to use for any purpose, especially
   output a later job could reuse. Not `data/test`, which every integration run deletes, and not for
