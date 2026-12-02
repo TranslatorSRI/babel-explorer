@@ -72,6 +72,16 @@ updates:
     cooldown:
       default-days: 7
       semver-major-days: 14
+    # duckdb 2.0.0 and 2.0.1 make `xrefs --recurse` run out of memory: against Babel
+    # 2026jul22, 2.0.1 failed after 11 minutes with 35 GB spilled, where 1.5.6 takes
+    # 35 seconds (time it with scripts/time_recursive_query.py, on the duckdb-2 branch
+    # until #86 merges). The likely cause is duckdb/duckdb#27436. These are exact
+    # versions, so 2.0.2 and later are still proposed, and once one is, this entry
+    # matches nothing and can be deleted. `ignore` also applies to security updates,
+    # which would only matter for an advisory that 2.0.0 or 2.0.1 alone fixes.
+    ignore:
+      - dependency-name: duckdb
+        versions: ["2.0.0", "2.0.1"]
     # actionlint-py and ruff are left out of both groups so each gets a PR of its own,
     # for security fixes as well as version bumps:
     # - actionlint-py is built from an sdist with the exact build tools pinned by
