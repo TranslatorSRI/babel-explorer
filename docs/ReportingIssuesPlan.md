@@ -316,8 +316,8 @@ line. A parameter cannot contain `|` or `}}`.
 
 ## Proposed changes elsewhere
 
-None of these is filed. Each is one issue or small pull request for its repository's maintainers
-to accept or decline.
+Each is one issue or small pull request for its repository's maintainers to accept or decline.
+None is filed unless a link says so.
 
 **babel-validation**
 
@@ -336,15 +336,18 @@ to accept or decline.
 **Babel**
 
 - `docs/Triage.md` says tests may go in "issue descriptions or comments"; only descriptions are
-  read.
+  read. `docs/README.md` describes a two-part `Triage.md` that has since been split into
+  `NewIssue.md` and `Triage.md`. Both are corrected in
+  [Babel#1319](https://github.com/NCATSTranslator/Babel/pull/1319).
 - Create the `identifiers should be split` and `wrong biolink type` labels that two forms apply.
-- `docs/README.md` describes a two-part `Triage.md` that has since been split into
-  `NewIssue.md` and `Triage.md`.
 
 **NodeNormalization**
 
 - A GET to `get_normalized_nodes` with no flags applies DrugChemical conflation on the Redis
   backend and not on the Elasticsearch one.
+  [NodeNormalization#398](https://github.com/NCATSTranslator/NodeNormalization/issues/398)
+  already tracks the Redis backend's GET and POST defaults disagreeing; the difference between
+  backends belongs there too.
 
 **This repository**
 
