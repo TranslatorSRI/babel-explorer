@@ -507,6 +507,10 @@ cd web && npm update --min-release-age=7 @vue/test-utils
 - **`-P 'pkg<N'` holds a package below N.** The ranges in `pyproject.toml` are open-ended, so
   `--upgrade` alone takes every major. Hold `ruff` (`-P 'ruff==<current>'`) and `actionlint-py`
   the same way when they need commits of their own (see `dependabot.yml`).
+- **Take one package, such as a major, with `uv lock --upgrade-package 'pkg==X.Y.Z'`**, choosing
+  a version past the cooldown yourself. Do not add `--exclude-newer` to it: the cutoff applies to
+  the whole resolve, not just the named package, and moves every locked version newer than it
+  back down. That happened with duckdb 2.0.0, and silently undid four upgrades.
 - **Never run a bare `npm update --min-release-age=7`.** It re-resolves the whole tree under the
   cooldown. It fails when a direct dependency's floor in `package.json` is newer than the cooldown
   (common right after a security bump). Exempt that package and it *downgrades* whatever the
