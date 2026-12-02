@@ -80,15 +80,19 @@ generator needs.
   in this repository are scanned too (`tests/targets.ini` lists `TranslatorSRI/babel-explorer`).
 - **Results are per issue.** An open issue is expected to fail; when all its assertions pass it
   is reported as a failure, which is the signal to close it. A closed issue must pass.
-- **NodeNorm assertions run with GeneProtein conflation on and DrugChemical off.**
-  babel-validation POSTs with no flags (`services/nodenorm.py`), and those are the POST
-  defaults today. Babel Explorer turns both on by default. So two identifiers that share a row
-  in Babel Explorer may be joined only by DrugChemical conflation, which no BabelTest can express
-  yet ([babel-validation#169](https://github.com/TranslatorSRI/babel-validation/issues/169)).
-  Because babel-validation takes its settings from the server, every NodeNorm assertion starts
-  running with DrugChemical conflation on when the POST default is corrected (see
-  [the two NodeNorm issues](#proposed-changes-elsewhere)), unless babel-validation states its
-  flags by then.
+- **NodeNorm assertions run with GeneProtein conflation on and DrugChemical off today, and are
+  to run with both on.** babel-validation POSTs with no flags (`services/nodenorm.py`), so it
+  gets the POST default, which is itself a bug (see
+  [the two NodeNorm issues](#proposed-changes-elsewhere)).
+  [babel-validation#218](https://github.com/TranslatorSRI/babel-validation/issues/218) has it
+  send both conflations on, which is also Babel Explorer's default. What a BabelTest cannot
+  express changes with it:
+  - until #218, two identifiers that share a row in Babel Explorer may be joined only by
+    DrugChemical conflation, and no BabelTest can say so;
+  - after #218, a BabelTest cannot ask about a clique without conflation.
+
+  Either gap is closed by a per-test `conflations=` option
+  ([babel-validation#169](https://github.com/TranslatorSRI/babel-validation/issues/169)).
 
 ### Babel's issue forms
 
@@ -194,8 +198,10 @@ Closes #76. No change to what a visitor sees.
   change to a server's default cannot alter the check, and shows pass or fail per tier beside that
   tier's Babel version (NodeNorm `/status`, which allows cross-origin reads; the fetch goes in
   `nodenorm-api.ts`). It says so plainly when:
-  - the identifiers are joined only by DrugChemical conflation, so no BabelTest can cover the
-    report yet and the issue is drafted without one;
+  - the result on the page differs from the result under babel-validation's settings, so no
+    BabelTest can cover the report yet and the issue is drafted without one (today, identifiers
+    joined only by DrugChemical conflation; after babel-validation#218, a report made with a
+    conflation turned off);
   - the assertion already passes on every tier, so there is nothing to report;
   - it passes on a newer Babel and fails on an older one, so the fix exists and is not yet
     deployed.
@@ -335,6 +341,9 @@ None is filed unless a link says so.
 - Two examples in the generated assertion list fail on every tier. The `HasLabel` one expects
   `aspirin` for `CHEBI:15365`, whose label is "Acetylsalicylic acid", and the `ResolvesWith` one
   pairs it with `PUBCHEM.COMPOUND:1`, which is another compound: [#213](https://github.com/TranslatorSRI/babel-validation/issues/213).
+- Run NodeNorm assertions with both conflations on, stated in the request, as NodeNorm is meant
+  to default: [#218](https://github.com/TranslatorSRI/babel-validation/issues/218), on the
+  `Critical` milestone. Two open Babel issues' tests change outcome when it lands.
 
 **Babel**
 
