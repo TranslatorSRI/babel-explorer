@@ -109,7 +109,8 @@ generator needs.
 - A form applies its labels whoever files the issue. Labels in a blank-issue URL are a weaker
   route, since GitHub lets only people with triage rights set labels.
 - The split and Biolink-type forms apply labels (`identifiers should be split`,
-  `wrong biolink type`) that the repository does not have.
+  `wrong biolink type`) that the repository lacked until 2026-12-02, so issues filed through
+  them before then carry neither.
 
 ### Babel Validation
 
@@ -323,15 +324,15 @@ None is filed unless a link says so.
 
 - Publish the assertion registry as JSON beside the generated README, and a set of conformance
   cases (assertion, recorded NodeNorm response, expected result), so Babel Explorer's copy of
-  the semantics is tested against the original.
+  the semantics is tested against the original: [#209](https://github.com/TranslatorSRI/babel-validation/issues/209).
 - Accept a short `?issue=org/repo%23N` on `/results/`, so a link does not depend on the pytest
-  node ID.
-- Publish per-test history and an index from CURIE to the tests that mention it. This overlaps
-  [#183](https://github.com/TranslatorSRI/babel-validation/issues/183), which changes result
-  keys, so the format is best settled there.
-- Add Babel Explorer links to issue rows, and write them in the fragment form.
-- The README's `HasLabel` example for `CHEBI:15365` expects `aspirin`; dev returns
-  "Acetylsalicylic acid".
+  node ID: [#210](https://github.com/TranslatorSRI/babel-validation/issues/210).
+- Publish an index from CURIE to the tests that mention it: [#211](https://github.com/TranslatorSRI/babel-validation/issues/211). Per-test history
+  is best settled in [#183](https://github.com/TranslatorSRI/babel-validation/issues/183), which changes result keys.
+- Add Babel Explorer links to issue rows, and write them in the fragment form: [#212](https://github.com/TranslatorSRI/babel-validation/issues/212).
+- Two examples in the generated assertion list fail on every tier. The `HasLabel` one expects
+  `aspirin` for `CHEBI:15365`, whose label is "Acetylsalicylic acid", and the `ResolvesWith` one
+  pairs it with `PUBCHEM.COMPOUND:1`, which is another compound: [#213](https://github.com/TranslatorSRI/babel-validation/issues/213).
 
 **Babel**
 
@@ -339,7 +340,8 @@ None is filed unless a link says so.
   read. `docs/README.md` describes a two-part `Triage.md` that has since been split into
   `NewIssue.md` and `Triage.md`. Both are corrected in
   [Babel#1319](https://github.com/NCATSTranslator/Babel/pull/1319).
-- Create the `identifiers should be split` and `wrong biolink type` labels that two forms apply.
+- The `identifiers should be split` and `wrong biolink type` labels that two forms apply did
+  not exist. They were created on 2026-12-02.
 
 **NodeNormalization**
 
@@ -351,5 +353,5 @@ None is filed unless a link says so.
 
 **This repository**
 
-- [#41](https://github.com/TranslatorSRI/babel-explorer/issues/41) is already implemented
-  (`8312c62`) and can be closed.
+- [#41](https://github.com/TranslatorSRI/babel-explorer/issues/41) was already implemented
+  (`8312c62`) and has been closed.
