@@ -23,8 +23,8 @@ tier. Today nothing connects the two. The aim is three loops that feed each othe
 
 ## What exists today
 
-Read from this repository at `763eae4`, Babel at `2f103210`, babel-validation at `4b000f1`, and
-the live services on 2026-12-01.
+Read from this repository at `763eae4`, Babel at `2f103210`, babel-validation at `4b000f1`,
+NodeNormalizationAPI at `a56d70c`, and the live services on 2026-12-01 and 2026-12-02.
 
 ### Babel Explorer
 
@@ -52,19 +52,16 @@ to a server. So no change to a Babel Explorer link makes `curl` return JSON. Wha
 - **The fragment's parameter names mirror the API's** (`curie`, `conflate`,
   `drug_chemical_conflate`, `description`, `include_taxa`; NameRes's `term` becomes `string`), so
   a link translates mechanically into one API call per `target`.
-- **The defaults do not match, and NodeNorm's own defaults differ by backend.** A GET with no
-  flags applies DrugChemical conflation on dev (Redis) and not on prod (Elasticsearch):
-
-  ```bash
-  # 404 equivalent identifiers on dev, 22 on prod, on 2026-12-01
-  curl -s 'https://nodenormalization-sri.renci.org/get_normalized_nodes?curie=CHEBI:15365' \
-    | jq '."CHEBI:15365".equivalent_identifiers | length'
-  curl -s 'https://nodenorm-es.transltr.io/get_normalized_nodes?curie=CHEBI:15365' \
-    | jq '."CHEBI:15365".equivalent_identifiers | length'
-  ```
-
-  Any recipe has to write both conflation flags explicitly, which Babel Explorer's own requests
-  already do (`buildNodeNormUrl`, `web/src/lib/nodenorm-api.ts`).
+- **The API call writes out both conflation flags, as Babel Explorer's own requests do**
+  (`buildNodeNormUrl`, `web/src/lib/nodenorm-api.ts`). A link leaves out any option that is at
+  Babel Explorer's default, and both conflations are on by default here, so the rewrite states
+  them and the call returns what the page shows.
+- **NodeNorm is meant to apply both conflations by default, and two defaults do not yet.** Both
+  are bugs tracked upstream, not something this design works around. The Elasticsearch service
+  leaves DrugChemical conflation off on GET and POST
+  ([NodeNormalizationAPI#63](https://github.com/biothings/NodeNormalizationAPI/issues/63)), and
+  the Redis service leaves it off on POST
+  ([NodeNormalization#398](https://github.com/NCATSTranslator/NodeNormalization/issues/398)).
 
 ### BabelTests
 
@@ -85,9 +82,13 @@ generator needs.
   is reported as a failure, which is the signal to close it. A closed issue must pass.
 - **NodeNorm assertions run with GeneProtein conflation on and DrugChemical off.**
   babel-validation POSTs with no flags (`services/nodenorm.py`), and those are the POST
-  defaults. Babel Explorer turns both on by default. So two identifiers that share a row in
-  Babel Explorer may be joined only by DrugChemical conflation, which no BabelTest can express
+  defaults today. Babel Explorer turns both on by default. So two identifiers that share a row
+  in Babel Explorer may be joined only by DrugChemical conflation, which no BabelTest can express
   yet ([babel-validation#169](https://github.com/TranslatorSRI/babel-validation/issues/169)).
+  Because babel-validation takes its settings from the server, every NodeNorm assertion starts
+  running with DrugChemical conflation on when the POST default is corrected (see
+  [the two NodeNorm issues](#proposed-changes-elsewhere)), unless babel-validation states its
+  flags by then.
 
 ### Babel's issue forms
 
@@ -189,7 +190,8 @@ Closes #76. No change to what a visitor sees.
   The entry points go in `ComparisonView.vue`, `CurieDetailPanel.vue` and
   `EquivalentIdTable.vue` (all under `web/src/components/nodenorm/`).
 - **The dialog checks before it offers an issue.** It runs the drafted assertion on every
-  primary tier with BabelTest conflation settings, and shows pass or fail per tier beside that
+  primary tier with the conflation settings babel-validation uses, written out as flags so a
+  change to a server's default cannot alter the check, and shows pass or fail per tier beside that
   tier's Babel version (NodeNorm `/status`, which allows cross-origin reads; the fetch goes in
   `nodenorm-api.ts`). It says so plainly when:
   - the identifiers are joined only by DrugChemical conflation, so no BabelTest can cover the
@@ -345,11 +347,13 @@ None is filed unless a link says so.
 
 **NodeNormalization**
 
-- A GET to `get_normalized_nodes` with no flags applies DrugChemical conflation on the Redis
-  backend and not on the Elasticsearch one.
-  [NodeNormalization#398](https://github.com/NCATSTranslator/NodeNormalization/issues/398)
-  already tracks the Redis backend's GET and POST defaults disagreeing; the difference between
-  backends belongs there too.
+- NodeNorm is meant to apply both GeneProtein and DrugChemical conflation by default.
+  `get_normalized_nodes` leaves DrugChemical conflation off by default in two places:
+  - the Elasticsearch service, on GET and POST:
+    [NodeNormalizationAPI#63](https://github.com/biothings/NodeNormalizationAPI/issues/63),
+    filed on 2026-12-02 with the counts from all five deployments;
+  - the Redis service, on POST only:
+    [NodeNormalization#398](https://github.com/NCATSTranslator/NodeNormalization/issues/398).
 
 **This repository**
 
