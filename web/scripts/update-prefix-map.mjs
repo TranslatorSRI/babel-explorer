@@ -13,6 +13,12 @@
  * Dropped prefixes are deliberately not kept: the map is an exact copy of one release. A
  * prefix Biolink drops while NodeNorm still emits it (orphanet, dropped in v4.4.5) loses
  * its link-out, which is why removals head the summary.
+ *
+ * Reads the file at a release tag, not https://biolink.github.io/biolink-model/biolink-model-prefix-map.json,
+ * which Biolink advertises. That Pages copy serves only the latest release, with no versioned
+ * path, so it can neither be pinned to a tag nor say which release it is. The two are the same
+ * bytes: biolink-model#1881 made UPSTREAM_PATH the canonical map, and Pages publishes it on each
+ * release. If a release moves the file, the fetch below fails with a 404; revisit then.
  */
 
 import { readFile, writeFile } from 'node:fs/promises';
